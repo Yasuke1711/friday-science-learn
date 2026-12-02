@@ -46,7 +46,6 @@ export default function FridaySessions() {
   const finishSession = () => {
     window.localStorage.setItem(`friday-session-${howDoWeKnow.id}`, "complete");
     window.dispatchEvent(new Event("friday-session-progress"));
-    setCompleted(true);
   };
 
   return (
