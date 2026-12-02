@@ -1,24 +1,46 @@
-# Friday Sessions — Learning Lab
+# Friday Sessions — The Learning Room
 
-An interactive learning space for a weekly community teaching session. Friday Sessions is designed to move across science, astronomy, computing, mathematics, history, critical thinking, practical knowledge and life skills. It is not a physics-only course platform.
+A weekly, facilitator-led learning experience for a WhatsApp community. Every Friday is a chance to explore one idea, ask better questions and leave knowing something useful.
 
-## Prototype
+The subject is deliberately open. Science is the facilitator's strongest area, but the programme can move between physics, astronomy, computing, mathematics, critical thinking, history, practical knowledge and life skills.
 
-The initial prototype contains:
-- A learner-facing course overview and first lesson
-- A first lesson on scientific measurement
-- Worked examples and a short knowledge check
-- A Three.js constant-speed motion laboratory
-- Responsive learner interface
+## Product model
 
-## Stack
+**Series → Friday Session → Learning Blocks**
+
+A series is an optional collection. A Friday Session is the core unit and can stand on its own. Learning Blocks are reusable pieces of content chosen to suit the topic.
+
+Examples of learning blocks:
+- Explanations and key concepts
+- Worked examples
+- Images, diagrams and media
+- Three.js experiments and other interactive models
+- Knowledge checks and short-answer prompts
+- Guided experiments and reflections
+- Resource lists, timelines and code activities
+
+The classroom shell stays familiar while the subject and activity change.
+
+## Current prototype
+
+- A learner-facing overview introducing the wider programme
+- A first session on observation, measurement and evidence
+- A reusable typed content model for sessions and blocks
+- Subject areas covering science, astronomy, computing, reasoning and everyday knowledge
+- A responsive classroom view with a session outline, worked example, knowledge check and learning outcomes
+- A Three.js constant-speed motion experiment
+- Lightweight local completion tracking
+
+## Technology
+
 - Next.js App Router
-- React
-- TypeScript
+- React and TypeScript
 - Three.js
+- CSS glass surfaces and pill-shaped controls
 
 ## Run locally
-Requires Node.js 20.9 or later.
+
+Requirements: Node.js 20.9 or later.
 
 ```bash
 npm install
@@ -27,20 +49,20 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Product direction
+```bash
+npm run build
+npm run lint
+```
 
-The platform is being developed around a flexible content model:
+## Architecture and planning
 
-**Series → Friday Session → Learning Blocks**
+- [Product and classroom architecture](docs/PRODUCT_AND_CLASSROOM_ARCHITECTURE.md)
+- [Friday Sessions 2027 planning framework](docs/2027_SESSION_PLANNING.md)
 
-A series is an optional collection of related sessions. A Friday Session is the core teaching unit and may be a standalone lesson. Learning Blocks are reusable elements such as explanations, diagrams, worked examples, 3D experiments, simulations, questions, reflections, discussion prompts, media and resources.
+## Important status notes
 
-The subject, visual accent and available interactive tools can change from session to session. The classroom shell, navigation, accessibility and learning interactions remain consistent.
+This branch is a design and product prototype. It does not yet include a connected facilitator publishing dashboard, database persistence, instructor authentication, learner accounts or live-class synchronization.
 
-## Current limitations
+The intended publishing architecture is a protected Facilitator Studio backed by Supabase. Published session content will update the learner site automatically. Learners should be able to open a session from WhatsApp without creating an account; progress can remain local until cross-device accounts are genuinely useful.
 
-This is the first front-end prototype. It does not yet include instructor authentication, a content-management dashboard, database persistence, learner accounts, live-class synchronization or server-side progress tracking. Progress currently lives in React state and resets on refresh.
-
-Course content is draft teaching material and should be reviewed by the facilitator before delivery.
-
-Three.js is installed as a local npm dependency rather than loaded from a third-party runtime CDN.
+The current first lesson is draft teaching material and should be reviewed before it is delivered as formal instruction. The Three.js model is a simplified constant-speed demonstration, not a complete physical simulation.
