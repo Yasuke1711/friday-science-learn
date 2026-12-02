@@ -336,7 +336,7 @@ function KnowledgeCheck({ questions }: { questions: Extract<LearningBlock, { typ
           {question.options.map((option, optionIndex) => {
             const selected = answers[questionIndex] === optionIndex;
             const correct = question.correctIndex === optionIndex;
-            return <button key={option} type="button" className={`answer-option${selected ? " selected" : ""}${submitted && correct ? " correct" : ""}${submitted && selected && !correct ? " incorrect" : ""}`} disabled={submitted} onClick={() => setAnswers((current) => current.map((value, index) => index === questionIndex ? optionIndex : value)}>
+            return <button key={option} type="button" className={`answer-option${selected ? " selected" : ""}${submitted && correct ? " correct" : ""}${submitted && selected && !correct ? " incorrect" : ""}`} disabled={submitted} onClick={() => setAnswers((current) => current.map((value, index) => index === questionIndex ? optionIndex : value))}>
               <span className="answer-letter">{String.fromCharCode(65 + optionIndex)}</span><span>{option}</span>
             </button>;
           })}
