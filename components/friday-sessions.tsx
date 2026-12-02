@@ -325,7 +325,7 @@ function LessonBlock({ block, index }: { block: LearningBlock; index: number }) 
 function KnowledgeCheck({ questions }: { questions: Extract<LearningBlock, { type: "knowledge-check" }>["questions"] }) {
   const [answers, setAnswers] = useState<(number | null)[]>(questions.map(() => null));
   const [submitted, setSubmitted] = useState(false);
-  const score = useMemo(() => answers.reduce((total, answer, index) => total + (answer === questions[index].correctIndex ? 1 : 0), 0), [answers, questions]);
+  const score = useMemo(() => answers.reduce<number>((total, answer, index) => total + (answer === questions[index].correctIndex ? 1 : 0), 0), [answers, questions]);
 
   return <div className="knowledge-check glass-panel">
     {questions.map((question, questionIndex) => (
