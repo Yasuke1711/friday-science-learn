@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { howDoWeKnow } from "@/content/sessions/how-do-we-know";
 import { topicAreas } from "@/content/topic-areas";
 import type { FridaySession, LearningBlock } from "@/lib/session-types";
@@ -13,13 +13,30 @@ const MotionLab = dynamic(() => import("@/components/three-motion-lab"), {
 
 type View = "overview" | "classroom" | "library";
 
+function useSessionCompletion(sessionId: string) {
+  const storageKey = `friday-session-${sessionId}`;
+
+  const subscribe = useCallback((onChange: () => void) => {
+    window.addEventListener("storage", onChange);
+    window.addEventListener("friday-session-progress", onChange);
+    return () => {
+      window.removeEventListener("storage", onChange);
+      window.removeEventListener("friday-session-progress", onChange);
+    };
+  }, []);
+
+  const getSnapshot = useCallback(
+    () => window.localStorage.getItem(storageKey) === "complete",
+    [storageKey],
+  );
+  const getServerSnapshot = useCallback(() => false, []);
+
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
 export default function FridaySessions() {
   const [view, setView] = useState<View>("overview");
-  const [completed, setCompleted] = useState(false);
-
-  useEffect(() => {
-    setCompleted(window.localStorage.getItem(`friday-session-${howDoWeKnow.id}`) === "complete");
-  }, []);
+  const completed = useSessionCompletion(howDoWeKnow.id);
 
   const openView = (next: View) => {
     setView(next);
@@ -28,6 +45,7 @@ export default function FridaySessions() {
 
   const finishSession = () => {
     window.localStorage.setItem(`friday-session-${howDoWeKnow.id}`, "complete");
+    window.dispatchEvent(new Event("friday-session-progress"));
     setCompleted(true);
   };
 
@@ -68,7 +86,7 @@ function Overview({ openView, completed }: { openView: (view: View) => void; com
           <h1>Learn something <em>new.</em><br />Every Friday.</h1>
           <p className="hero-description">One hour together. A fresh idea to take away. Science is our starting point, but curiosity can take us anywhere.</p>
           <div className="hero-actions">
-            <button className="button button-primary" type="button" onClick={() => openView("classroom")}>See this week's session</button>
+            <button className="button button-primary" type="button" onClick={() => openView("classroom")}>See this week&apos;s session</button>
             <button className="button button-quiet" type="button" onClick={() => openView("library")}>Explore the library</button>
           </div>
           <div className="hero-meta">
@@ -222,7 +240,7 @@ function Classroom({ session, completed, finishSession, openView }: { session: F
 
       <div className="classroom-layout">
         <aside className="outline-panel glass-panel">
-          <div className="panel-kicker">TODAY'S SESSION</div>
+          <div className="panel-kicker">TODAY&apos;S SESSION</div>
           <div className="outline-count">{session.blocks.length.toString().padStart(2, "0")} <span>LEARNING BLOCKS</span></div>
           <nav aria-label="Session outline" className="outline-list">
             {session.blocks.map((block, index) => (
@@ -244,7 +262,7 @@ function Classroom({ session, completed, finishSession, openView }: { session: F
 
         <aside className="classroom-aside">
           <div className="side-note glass-panel">
-            <div className="eyebrow">WHAT YOU'LL TAKE AWAY</div>
+            <div className="eyebrow">WHAT YOU&apos;LL TAKE AWAY</div>
             <h3>By the end, you can:</h3>
             <ul>{session.learningOutcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
           </div>
