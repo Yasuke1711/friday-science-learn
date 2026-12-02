@@ -58,6 +58,7 @@ npm run lint
 
 - [Product and classroom architecture](docs/PRODUCT_AND_CLASSROOM_ARCHITECTURE.md)
 - [Friday Sessions 2027 planning framework](docs/2027_SESSION_PLANNING.md)
+- [Portfolio-derived design system](docs/DESIGN_SYSTEM.md)
 
 ## Important status notes
 
