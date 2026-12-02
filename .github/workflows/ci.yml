@@ -1,9 +1,6 @@
 name: Friday Sessions checks
 
 on:
-  push:
-    branches:
-      - architecture/universal-friday-classroom
   pull_request:
     branches:
       - main
