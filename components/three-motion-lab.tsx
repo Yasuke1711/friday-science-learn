@@ -34,7 +34,21 @@ export default function ThreeMotionLab() {
     camera.position.set(0, 5.5, 9.8);
     camera.lookAt(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      const fallback = document.createElement("div");
+      fallback.className = "motion-canvas-fallback";
+      fallback.setAttribute("role", "status");
+      fallback.textContent =
+        "This browser cannot display the 3D view. Use the speed control, distance readings and formula below to explore the same constant-speed model.";
+      mount.replaceChildren(fallback);
+      return () => {
+        if (fallback.parentElement === mount) mount.removeChild(fallback);
+      };
+    }
+
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     mount.appendChild(renderer.domElement);
