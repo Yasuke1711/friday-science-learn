@@ -1,10 +1,22 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Friday Science Sessions | The Learning Lab",
-  description: "A place to explore physics, test ideas, and make the invisible visible.",
+  title: "Friday Sessions | The Learning Room",
+  description: "A weekly community learning room for science, astronomy, computing, ideas and useful knowledge.",
+  applicationName: "Friday Sessions",
+  openGraph: {
+    title: "Friday Sessions | The Learning Room",
+    description: "One new idea. One Friday at a time.",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f3f5fa",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

@@ -1,5 +1,5 @@
-import LearningPortal from "@/components/learning-portal";
+import FridaySessions from "@/components/friday-sessions";
 
 export default function Home() {
-  return <LearningPortal />;
+  return <FridaySessions />;
 }
