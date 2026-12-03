@@ -502,7 +502,7 @@ body {
 }
 ::selection { background: #e8c96b; color: #1e2d26; }
 .learning-site { min-height: 100vh; overflow: clip; }
-.glass-panel {
+.journal-panel, .glass-panel {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
