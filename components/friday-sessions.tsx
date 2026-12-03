@@ -110,7 +110,7 @@ function Overview({ openView, completed }: { openView: (view: View) => void; com
         </div>
       </section>
 
-      <section className="featured-session glass-panel">
+      <section className="featured-session journal-panel">
         <div className="featured-copy">
           <div className="section-kicker"><span>UP FIRST</span><span className="kicker-divider" /> <span>SESSION {howDoWeKnow.number} / {howDoWeKnow.subject.toUpperCase()}</span></div>
           <h2>{howDoWeKnow.title}</h2>
@@ -151,7 +151,7 @@ function Overview({ openView, completed }: { openView: (view: View) => void; com
         </div>
       </section>
 
-      <section className="approach-section glass-panel" id="how-it-works">
+      <section className="approach-section journal-panel" id="how-it-works">
         <div className="approach-intro">
           <div className="eyebrow">HOW FRIDAY SESSIONS WORK</div>
           <h2>Come curious.<br /><em>Leave knowing more.</em></h2>
@@ -184,14 +184,14 @@ function Library({ openView }: { openView: (view: View) => void }) {
         <h1>Every session<br /><em>leaves something behind.</em></h1>
         <p>A growing record of ideas explored together. Sessions are designed to stand on their own, so you can start wherever your curiosity takes you.</p>
       </div>
-      <div className="library-filter glass-panel">
+      <div className="library-filter journal-panel">
         <span>EXPLORE BY SUBJECT</span>
         <div className="filter-pills">
           {filters.map((filter) => <button key={filter} type="button" className={selectedSubject === filter ? "filter-pill active" : "filter-pill"} onClick={() => setSelectedSubject(filter)}>{filter}</button>)}
         </div>
       </div>
       {visible ? (
-        <article className="library-session glass-panel">
+        <article className="library-session journal-panel">
           <div className="library-session-art"><span>FRIDAY SESSION {howDoWeKnow.number}</span><b>1.20 <i>m</i></b><small>OBSERVATION / MEASUREMENT / EVIDENCE</small></div>
           <div className="library-session-copy">
             <div className="section-kicker"><span>{howDoWeKnow.subject.toUpperCase()}</span><span className="kicker-divider" /><span>FOUNDATIONS</span></div>
@@ -202,7 +202,7 @@ function Library({ openView }: { openView: (view: View) => void }) {
           </div>
         </article>
       ) : (
-        <div className="library-empty glass-panel">
+        <div className="library-empty journal-panel">
           <span className="empty-index">MORE TOPICS WILL FIND THEIR FRIDAY</span>
           <h2>{selectedSubject} is part of the plan.</h2>
           <p>The archive grows as sessions are taught and published. We will add each class here after it has been prepared.</p>
@@ -239,7 +239,7 @@ function Classroom({ session, completed, finishSession, openView }: { session: F
       </section>
 
       <div className="classroom-layout">
-        <aside className="outline-panel glass-panel">
+        <aside className="outline-panel journal-panel">
           <div className="panel-kicker">TODAY&apos;S SESSION</div>
           <div className="outline-count">{session.blocks.length.toString().padStart(2, "0")} <span>LEARNING BLOCKS</span></div>
           <nav aria-label="Session outline" className="outline-list">
@@ -254,24 +254,24 @@ function Classroom({ session, completed, finishSession, openView }: { session: F
 
         <article className="lesson-content">
           {session.blocks.map((block, index) => <LessonBlock block={block} key={block.id} index={index} />)}
-          <div className="session-complete glass-panel">
+          <div className="session-complete journal-panel">
             <div><div className="eyebrow">A LITTLE KNOWLEDGE TO KEEP</div><h2>{done ? "You have completed this session." : "What will you remember?"}</h2><p>Mark this session as complete when you feel ready. You can always return to the lesson and explore it again.</p></div>
             <button className="button button-primary" type="button" onClick={() => { finishSession(); setDone(true); }}>{done ? "Completed" : "Mark session complete"}</button>
           </div>
         </article>
 
         <aside className="classroom-aside">
-          <div className="side-note glass-panel">
+          <div className="side-note journal-panel">
             <div className="eyebrow">WHAT YOU&apos;LL TAKE AWAY</div>
             <h3>By the end, you can:</h3>
             <ul>{session.learningOutcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}</ul>
           </div>
-          <div className="side-note materials-panel glass-panel">
+          <div className="side-note materials-panel journal-panel">
             <div className="eyebrow">KEEP NEARBY</div>
             <h3>Session materials</h3>
             <ul>{session.materials.map((material) => <li key={material}>{material}</li>)}</ul>
           </div>
-          <div className="facilitator-note glass-panel"><span>FROM THE FACILITATOR</span><p>Take your time with the questions. The point is not to finish first. It is to understand what is happening and why.</p></div>
+          <div className="facilitator-note journal-panel"><span>FROM THE FACILITATOR</span><p>Take your time with the questions. The point is not to finish first. It is to understand what is happening and why.</p></div>
         </aside>
       </div>
     </main>
@@ -282,7 +282,7 @@ function LessonBlock({ block, index }: { block: LearningBlock; index: number }) 
   if (block.type === "opening-question") {
     return <section className="lesson-block opening-block" id={block.id}>
       <div className="block-index">START HERE / {String(index + 1).padStart(2, "0")}</div>
-      <div className="question-card glass-panel"><div className="eyebrow">THE STARTING QUESTION</div><h2>{block.question}</h2>{block.context && <p>{block.context}</p>}</div>
+      <div className="question-card journal-panel"><div className="eyebrow">THE STARTING QUESTION</div><h2>{block.question}</h2>{block.context && <p>{block.context}</p>}</div>
     </section>;
   }
 
@@ -299,12 +299,12 @@ function LessonBlock({ block, index }: { block: LearningBlock; index: number }) 
     return <section className="lesson-block concept-block" id={block.id}>
       <div className="block-index">THREE IMPORTANT IDEAS / {String(index + 1).padStart(2, "0")}</div>
       <h2>{block.title}</h2>
-      <div className="concept-grid">{block.items.map((item) => <div className="concept-card glass-panel" key={item.title}><span className="concept-symbol">{item.symbol}</span><h3>{item.title}</h3><p>{item.description}</p></div>)}</div>
+      <div className="concept-grid">{block.items.map((item) => <div className="concept-card journal-panel" key={item.title}><span className="concept-symbol">{item.symbol}</span><h3>{item.title}</h3><p>{item.description}</p></div>)}</div>
     </section>;
   }
 
   if (block.type === "worked-example") {
-    return <section className="lesson-block worked-block glass-panel" id={block.id}>
+    return <section className="lesson-block worked-block journal-panel" id={block.id}>
       <div className="block-index">WORKED EXAMPLE / {String(index + 1).padStart(2, "0")}</div>
       <h2>{block.title}</h2>
       <p className="worked-prompt">{block.prompt}</p>
@@ -318,7 +318,7 @@ function LessonBlock({ block, index }: { block: LearningBlock; index: number }) 
       <div className="block-index">INTERACTIVE MODEL / {String(index + 1).padStart(2, "0")}</div>
       <h2>{block.title}</h2>
       <p>{block.description}</p>
-      <div className="experiment-challenge glass-panel"><span>TRY THIS</span><p>{block.challenge}</p></div>
+      <div className="experiment-challenge journal-panel"><span>TRY THIS</span><p>{block.challenge}</p></div>
       {block.tool === "constant-motion" && <MotionLab />}
       <p className="visual-caption">The simulation is a simplified model. It assumes constant speed along a straight track.</p>
     </section>;
@@ -332,7 +332,7 @@ function LessonBlock({ block, index }: { block: LearningBlock; index: number }) 
     </section>;
   }
 
-  return <section className="lesson-block reflection-block glass-panel" id={block.id}>
+  return <section className="lesson-block reflection-block journal-panel" id={block.id}>
     <div className="block-index">TAKE IT WITH YOU / {String(index + 1).padStart(2, "0")}</div>
     <h2>{block.title}</h2><p className="reflection-prompt">{block.prompt}</p>
     {block.followUp && <p>{block.followUp}</p>}
@@ -345,7 +345,7 @@ function KnowledgeCheck({ questions }: { questions: Extract<LearningBlock, { typ
   const [submitted, setSubmitted] = useState(false);
   const score = useMemo(() => answers.reduce<number>((total, answer, index) => total + (answer === questions[index].correctIndex ? 1 : 0), 0), [answers, questions]);
 
-  return <div className="knowledge-check glass-panel">
+  return <div className="knowledge-check journal-panel">
     {questions.map((question, questionIndex) => (
       <div className="check-question" key={question.prompt}>
         <div className="check-number">QUESTION {String(questionIndex + 1).padStart(2, "0")}</div>
