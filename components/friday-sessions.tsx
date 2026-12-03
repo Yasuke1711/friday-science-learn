@@ -93,19 +93,20 @@ function Overview({ openView, completed }: { openView: (view: View) => void; com
           </div>
         </div>
 
-        <div className="hero-illustration glass-panel" aria-label="Abstract illustration of ideas, measurement and orbital paths">
-          <div className="illustration-topline"><span>FRIDAY / 001</span><span>START WITH A QUESTION</span></div>
-          <div className="illustration-orbit orbit-one" />
-          <div className="illustration-orbit orbit-two" />
-          <div className="illustration-orbit orbit-three" />
-          <div className="illustration-core"><span>?</span></div>
-          <span className="orbit-point point-one" />
-          <span className="orbit-point point-two" />
-          <span className="orbit-point point-three" />
-          <div className="illustration-caption">
-            <span>OBSERVE</span><b>Question everything.<br /><em>Understand something.</em></b>
+        <div className="hero-illustration" aria-label="Field-note graphic about asking questions and examining evidence">
+          <div className="illustration-topline"><span>FIELD NOTE / 001</span><span>THE HABIT OF CURIOSITY</span></div>
+          <div className="field-art-main">
+            <div className="field-question">WHY<span>?</span></div>
+            <div className="field-art-side">
+              <div className="field-art-measurement">01 / METHOD</div>
+              <div className="field-art-rule" />
+              <div className="field-art-copy">OBSERVE<br />MEASURE<br />EXPLAIN</div>
+            </div>
           </div>
-          <div className="illustration-coordinate">01 / CURIOSITY IN MOTION</div>
+          <div className="illustration-caption">
+            <span>START HERE</span><b>Start with a question.<br /><em>Leave with an idea.</em></b>
+          </div>
+          <div className="illustration-coordinate">A PRACTICE IN UNDERSTANDING</div>
         </div>
       </section>
 
